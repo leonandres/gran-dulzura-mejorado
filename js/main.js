@@ -215,7 +215,7 @@ function buildOrderMessage({ name, date, notes }) {
     });
 
     const parts = [
-        `¡Hola Gran Dulzura! Soy ${name} y quiero hacer este pedido:`,
+        `¡Hola, Gabyyy! Soy ${name} y quiero hacer este pedido:`,
         '',
         ...rows,
         '',
