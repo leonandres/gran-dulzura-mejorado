@@ -251,7 +251,7 @@ function sendOrder(e) {
         date: $('#customerDate').value,
         notes: $('#customerNotes').value.trim()
     });
-    const url = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener');
 }
 
