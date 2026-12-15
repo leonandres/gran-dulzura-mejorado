@@ -1,7 +1,5 @@
 <div align="center">
  
-<img src="img/logo.jpg" alt="Logo de Gabylu" width="140">
- 
 # Gabylu · Pastelería artesanal
 
 ![Imagen principal del sitio](img/readme/image.png)

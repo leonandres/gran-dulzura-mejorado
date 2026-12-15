@@ -1100,3 +1100,121 @@ svg {
   border-color: var(--accent);
   color: #3a2437;
 }
+
+
+/* ==========================================================
+   Pulido: footer, desborde en celular y detalles
+   ========================================================== */
+
+/* Evita el desplazamiento lateral en pantallas chicas (los corazones se salían) */
+.hero {
+  overflow-x: clip;
+}
+@media (max-width: 52rem) {
+  .hero-hearts {
+    inset: auto 0 -10% auto;
+  }
+}
+
+/* El aviso, mientras está oculto, no deja ni su sombra asomando abajo */
+.toast {
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+}
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Botón al final de "Cómo pedir" */
+.steps-cta {
+  margin-top: 2.5rem;
+}
+
+/* Pie de página en tres columnas: marca, enlaces y contacto */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 2.5rem 3rem;
+  justify-content: initial;
+}
+.footer-brand .brand {
+  margin-bottom: 0.75rem;
+  font-size: 2.2rem;
+}
+.footer-brand p {
+  max-width: 30ch;
+}
+.footer-links {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links a {
+  text-decoration: none;
+  font-weight: 600;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+.site-footer .social {
+  margin-top: 0.25rem;
+}
+@media (max-width: 52rem) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 30rem) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "Cómo pedir": espacio para una imagen en cada paso (img/paso-1.jpg, paso-2.jpg, paso-3.jpg).
+   Si la imagen no existe, queda el ícono de fondo. */
+.steps li {
+  padding-top: 0;
+}
+.steps li::before {
+  top: -0.9rem;
+  left: -0.6rem;
+  z-index: 2;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.step-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 1.1rem;
+  overflow: hidden;
+  border: 2px dotted var(--line);
+  border-radius: 1.2rem;
+  background: var(--about-bg);
+}
+.step-media svg {
+  width: 4rem;
+  height: 4rem;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.step-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
