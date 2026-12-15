@@ -4,7 +4,7 @@
  
 # Gabylu · Pastelería artesanal
 
-![alt text](image.png)
+![Imagen principal del sitio](img/readme/image.png)
  
 **Tortas, cupcakes, budines y roscas hechos a mano y por encargo.**
 Elegís lo que te gusta, armás tu pedido y lo mandás por WhatsApp.
@@ -14,7 +14,7 @@ Elegís lo que te gusta, armás tu pedido y lo mandás por WhatsApp.
 ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Sin dependencias](https://img.shields.io/badge/dependencias-0-66405c?style=flat-square)
  
-[**Ver el sitio →**](https://ileonandres.github.io/gran-dulzura-mejorado/)
+[**Ver el sitio →**](https://leonandres.github.io/gran-dulzura-mejorado/)
  
 </div>
  
@@ -31,7 +31,7 @@ Elegís lo que te gusta, armás tu pedido y lo mandás por WhatsApp.
 - 📱 **Responsive**: pensado primero para el celular.
 - ♿ **Accesible**: se navega con teclado y respeta la opción de reducir animaciones.
  
- ![alt text](image-1.png)
+ ![Imagen del carrito del sitio](img/readme/image-1.png)
  
 ## 🗂️ Estructura
  
