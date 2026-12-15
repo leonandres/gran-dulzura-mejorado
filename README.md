@@ -3,6 +3,8 @@
 <img src="img/logo.jpg" alt="Logo de Gabylu" width="140">
  
 # Gabylu · Pastelería artesanal
+
+![alt text](image.png)
  
 **Tortas, cupcakes, budines y roscas hechos a mano y por encargo.**
 Elegís lo que te gusta, armás tu pedido y lo mandás por WhatsApp.
@@ -28,6 +30,8 @@ Elegís lo que te gusta, armás tu pedido y lo mandás por WhatsApp.
 - 🖼️ **Carrusel de fotos** y corazoncitos al agregar productos.
 - 📱 **Responsive**: pensado primero para el celular.
 - ♿ **Accesible**: se navega con teclado y respeta la opción de reducir animaciones.
+ 
+ ![alt text](image-1.png)
  
 ## 🗂️ Estructura
  
@@ -73,18 +77,6 @@ Todo el catálogo está en [`js/products.js`](js/products.js). Cada producto se 
 - Si el producto no tiene opciones, borrá `optionLabel` y `options`.
 - El número que recibe los pedidos se cambia en `WHATSAPP_NUMBER`, con código de país y sin `+` ni espacios.
  
-## 🖼️ Imágenes necesarias
- 
-Tienen que estar en la carpeta `img/` con estos nombres:
- 
-| Archivo | Se usa en |
-| --- | --- |
-| `logo.jpg` | Encabezado |
-| `budin.jpeg` | Portada, productos y carrusel |
-| `cupcake.jpeg` | Productos y carrusel |
-| `lemon-pie-cortado.jpeg` | Productos y carrusel |
-| `rosca.jpeg` | Productos y carrusel |
-| `favicon.png`, `apple-touch-icon.png` | Ícono de la pestaña y del celular |
  
 ## 🌐 Publicarlo con GitHub Pages
  
