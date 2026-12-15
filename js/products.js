@@ -4,7 +4,14 @@
 // Número de WhatsApp que recibe los pedidos (código de país + área + número, sin + ni espacios)
 const WHATSAPP_NUMBER = '541165378382';
 
-// TODO: los precios son de ejemplo. Reemplazalos por los reales.
+/* Precios:
+   - "price" es el precio base del producto.
+   - Si cada opción (tamaño, variedad, decoración) cuesta distinto, escribila como
+     { name: 'Nombre', price: 12000 }. El precio se actualiza en la tarjeta al elegirla
+     y se usa en el pedido. Una opción escrita solo como texto usa el precio base.
+   - Para agregar tamaños a un producto que hoy no tiene opciones, sumá
+     optionLabel: 'Tamaño' y options: [{ name: '8 porciones', price: 18000 }, ...].
+   TODO: los precios son de ejemplo (cada opción tiene hoy el mismo precio). Ajustalos. */
 const PRODUCTS = [
     {
         id: 'cupcakes',
@@ -15,7 +22,10 @@ const PRODUCTS = [
         price: 9000,
         unit: 'caja x 6',
         optionLabel: 'Cobertura',
-        options: ['Crema chantillí con brillantina', 'Merengue italiano en dos colores']
+        options: [
+            { name: 'Chantillí con brillantina', price: 9000 },
+            { name: 'Merengue en dos colores', price: 9000 }
+        ]
     },
     {
         id: 'lemon-pie',
@@ -35,7 +45,12 @@ const PRODUCTS = [
         price: 7500,
         unit: 'unidad',
         optionLabel: 'Variedad',
-        options: ['Clásico', 'Inglés', 'Marmolado', 'Cítrico']
+        options: [
+            { name: 'Clásico', price: 7500 },
+            { name: 'Inglés', price: 7500 },
+            { name: 'Marmolado', price: 7500 },
+            { name: 'Cítrico', price: 7500 }
+        ]
     },
     {
         id: 'rosca',
@@ -46,13 +61,16 @@ const PRODUCTS = [
         price: 16000,
         unit: 'rosca entera',
         optionLabel: 'Decoración',
-        options: ['Cerezas', 'Cerezas e higos']
+        options: [
+            { name: 'Cerezas', price: 16000 },
+            { name: 'Cerezas e higos', price: 16000 }
+        ]
     }
 ];
 
 // Fotos del carrusel de "Sobre nosotros"
 const GALLERY = [
-    { src: 'img/cupcake.jpeg', alt: 'Cupcakes de Gran Dulzura' },
+    { src: 'img/cupcake.jpeg', alt: 'Cupcakes de Gabylu' },
     { src: 'img/lemon-pie-cortado.jpeg', alt: 'Lemon pie cortado' },
     { src: 'img/rosca.jpeg', alt: 'Rosca de Pascua' },
     { src: 'img/budin.jpeg', alt: 'Budín inglés en porciones' }
@@ -66,4 +84,13 @@ const priceFormatter = new Intl.NumberFormat('es-AR', {
 
 function formatPrice(amount) {
     return priceFormatter.format(amount);
+}
+
+// Nombre de una opción (puede ser texto o { name, price })
+const optionName = option => (typeof option === 'string' ? option : option.name);
+
+// Precio de un producto según la opción elegida (si la opción no tiene precio propio, el base)
+function priceFor(product, option) {
+    const found = (product.options || []).find(o => optionName(o) === option);
+    return found && typeof found === 'object' && Number.isFinite(found.price) ? found.price : product.price;
 }

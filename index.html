@@ -5,10 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabylu · Pastelería artesanal</title>
     <meta name="description" content="Tortas, cupcakes, budines y roscas artesanales hechos por encargo. Armá tu pedido y mandalo por WhatsApp.">
-    <link rel="icon" href="img/logo.jpg" type="image/jpeg">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="img/favicon.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta property="og:title" content="Gabylu · Pastelería artesanal">
+    <meta property="og:description" content="Tortas, cupcakes, budines y roscas hechos a mano y por encargo.">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@700&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -62,9 +67,10 @@
                 <div class="hero-photo">
                     <img src="img/budin.jpeg" alt="" width="520" height="520">
                 </div>
+                <p class="hero-note">¡hecho con mucho amor!</p>
                 <svg class="hero-hearts" viewBox="0 0 200 200">
                     <defs>
-                        <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></symbol>
+                        <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
                     </defs>
                     <use class="h h1" href="#heart" x="150" y="150" width="22" height="22"/>
                     <use class="h h2" href="#heart" x="168" y="122" width="16" height="16"/>
@@ -72,6 +78,8 @@
                 </svg>
             </div>
         </section>
+
+        <div class="scallop scallop-hero" aria-hidden="true"></div>
 
         <!-- Productos -->
         <section class="section" id="productos">
@@ -81,6 +89,8 @@
             </div>
             <div class="product-grid" id="productGrid"></div>
         </section>
+
+        <div class="scallop scallop-about flip" aria-hidden="true"></div>
 
         <!-- Sobre nosotros -->
         <section class="section about" id="nosotros">
@@ -96,10 +106,12 @@
             </div>
             <div class="about-text">
                 <h2>Sobre nosotros</h2>
-                <p>En Gran Dulzura creamos postres con amor y dedicación para que tus momentos especiales sean inolvidables.</p>
+                <p>En Gabylu creamos postres con amor y dedicación para que tus momentos especiales sean inolvidables.</p>
                 <p>Cada pedido se prepara a mano, con manteca de primera calidad y fruta de estación.</p>
             </div>
         </section>
+
+        <div class="scallop scallop-about" aria-hidden="true"></div>
 
         <!-- Cómo pedir -->
         <section class="section" id="como-pedir">
@@ -123,18 +135,28 @@
         </section>
     </main>
 
-    <!-- Pie de página -->
+    <div class="scallop scallop-hero flip" aria-hidden="true"></div>
+
+        <!-- Pie de página -->
     <footer class="site-footer" id="contacto">
         <div class="footer-grid">
-            <div>
-                <h2>Contacto</h2>
-                <p><a href="mailto:info@gabylu.com">info@gabylu.com</a></p>
-                <p><a href="https://wa.me/541165378382" target="_blank" rel="noopener">WhatsApp</a></p>
-                <p>Instagram <a href="https://www.instagram.com/pasteleria_gabylu/" target="_blank" rel="noopener">@gabylu</a></p>
-            </div>
-            <div>
+            <div class="footer-brand">
                 <h2>Gabylu</h2>
                 <p>Postres artesanales para tus momentos especiales.</p>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <p class="social">
+                    <a class="social-link" href="mailto:info@gabylu.com" aria-label="Correo: info@gabylu.com" title="info@gabylu.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M4 8l8 6 8-6"/></svg>
+                    </a>
+                    <a class="social-link" href="https://wa.me/541165378382" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.4L3 21z"/><path d="M9.2 8.4c.2 2.2 2.4 4.6 4.8 5l1.2-1.2a.7.7 0 0 1 .8-.1l1.5.8c.3.2.4.5.3.8-.4.9-1.3 1.5-2.4 1.4-3-.5-5.9-3.4-6.4-6.4-.1-1.100.5-2 1.400-2.400.3-.1.6 0 .8.3l.8 1.500c.1.3 0 .6-.1.800L9.200 8.400z"/></svg>
+                    </a>
+                    <a class="social-link" href="https://www.instagram.com/pasteleria_gabylu/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.800" cy="7.200" r="0.500"/></svg>
+                    </a>
+                </p>
             </div>
         </div>
         <p class="copy">&copy; <span id="year">2025</span> Gabylu. Todos los derechos reservados.</p>

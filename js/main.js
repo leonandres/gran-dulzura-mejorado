@@ -58,16 +58,24 @@ function renderProducts() {
                 <label class="field">
                     <span>${p.optionLabel}</span>
                     <select data-option>
-                        ${p.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                        ${p.options.map(o => `<option value="${optionName(o)}">${optionName(o)}</option>`).join('')}
                     </select>
                 </label>` : ''}
                 <div class="product-foot">
-                    <p class="price">${formatPrice(p.price)} <small>${p.unit}</small></p>
+                    <p class="price"><span data-price>${formatPrice(priceFor(p, p.options ? optionName(p.options[0]) : null))}</span> <small>${p.unit}</small></p>
                     <button class="btn btn-primary" type="button" data-add="${p.id}">Agregar</button>
                 </div>
             </div>
         </article>
     `).join('');
+
+    // Al cambiar la opción, se actualiza el precio de la tarjeta
+    $('#productGrid').addEventListener('change', e => {
+        const select = e.target.closest('[data-option]');
+        if (!select) return;
+        const card = select.closest('.product');
+        $('[data-price]', card).textContent = formatPrice(priceFor(Cart.productOf(card.dataset.id), select.value));
+    });
 
     $('#productGrid').addEventListener('click', e => {
         const btn = e.target.closest('[data-add]');
@@ -80,6 +88,7 @@ function renderProducts() {
         Cart.add(product.id, option);
         showToast(`${product.name}${option ? ` (${option})` : ''} se sumó a tu pedido`);
         bumpCartButton();
+        burst(btn);
     });
 }
 
@@ -92,6 +101,29 @@ function showToast(message) {
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+/* Corazones y puntitos que salen del botón al agregar */
+function burst(el) {
+    if (prefersReducedMotion) return;
+    const r = el.getBoundingClientRect();
+    const colors = ['var(--pink-strong)', 'var(--accent)', 'var(--brand)', 'var(--hero-bg)'];
+    for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'confetti' + (i % 3 === 0 ? ' heart' : '');
+        p.textContent = i % 3 === 0 ? '♥' : '';
+        p.style.left = `${r.left + r.width / 2}px`;
+        p.style.top = `${r.top + r.height / 2}px`;
+        p.style.background = colors[i % 4];
+        p.style.color = colors[i % 4];
+        document.body.appendChild(p);
+        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+        const dist = 50 + Math.random() * 50;
+        p.animate([
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist - 24}px)) scale(0.6) rotate(${Math.random() * 180}deg)`, opacity: 0 }
+        ], { duration: 750, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
+    }
 }
 
 function bumpCartButton() {
@@ -215,7 +247,7 @@ function buildOrderMessage({ name, date, notes }) {
     });
 
     const parts = [
-        `¡Hola, Gabyyy! Soy ${name} y quiero hacer este pedido:`,
+        `¡Hola, Gaby! Soy ${name} y quiero hacer este pedido:`,
         '',
         ...rows,
         '',
@@ -228,6 +260,7 @@ function buildOrderMessage({ name, date, notes }) {
     }
     if (notes) parts.push(`Aclaraciones: ${notes}`);
 
+    parts.push('', '¡Gracias!');
     return parts.join('\n');
 }
 
@@ -299,9 +332,11 @@ function initCarousel() {
     root.addEventListener('focusout', start);
     show(0);
     start();
-    }
-    /* ---------- Inicio ---------- */
-    document.addEventListener('DOMContentLoaded', () => {
+}
+
+/* ---------- Inicio ---------- */
+
+document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initMenu();
     renderProducts();

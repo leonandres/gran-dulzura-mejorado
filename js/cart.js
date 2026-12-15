@@ -3,7 +3,7 @@
    así un cambio de precio en products.js se refleja en pedidos guardados. */
 
 const Cart = (() => {
-    const STORAGE_KEY = 'gran-dulzura-cart';
+    const STORAGE_KEY = 'gabylu-cart';
     const MAX_QUANTITY = 99;
     const listeners = [];
     let items = load();
@@ -47,7 +47,8 @@ const Cart = (() => {
                     product,
                     option: item.option,
                     qty: item.qty,
-                    subtotal: product.price * item.qty
+                    unitPrice: priceFor(product, item.option),
+                    subtotal: priceFor(product, item.option) * item.qty
                 };
             });
         },
@@ -88,7 +89,7 @@ const Cart = (() => {
         },
 
         total() {
-            return items.reduce((sum, i) => sum + productOf(i.id).price * i.qty, 0);
+            return items.reduce((sum, i) => sum + priceFor(productOf(i.id), i.option) * i.qty, 0);
         },
 
         onChange(fn) {
