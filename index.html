@@ -210,6 +210,19 @@
             <label class="field">
                 <span>¿Para qué día lo querés? (opcional)</span>
                 <input type="date" id="customerDate" name="date">
+                <small class="field-hint" id="dateHint"></small>
+            </label>
+            <fieldset class="delivery">
+                <legend>Entrega</legend>
+                <div class="delivery-options">
+                    <label class="choice"><input type="radio" name="delivery" value="pickup" checked><span>Retiro</span></label>
+                    <label class="choice"><input type="radio" name="delivery" value="delivery"><span>Envío a domicilio</span></label>
+                </div>
+            </fieldset>
+            <label class="field" id="addressField" hidden>
+                <span>Dirección de entrega</span>
+                <input type="text" id="customerAddress" name="address" autocomplete="street-address">
+                <small class="field-hint">El costo del envío te lo confirmamos por WhatsApp.</small>
             </label>
             <label class="field">
                 <span>Aclaraciones (opcional)</span>

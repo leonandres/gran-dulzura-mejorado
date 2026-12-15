@@ -22,7 +22,8 @@ Elegís lo que te gusta, armás tu pedido y lo mandás por WhatsApp.
  
 - 🛒 **Carrito de compras** con panel lateral, cantidades y total.
 - 🍰 **Variedades con precio propio**: cada opción (sabor, decoración, tamaño) puede costar distinto, y el precio se actualiza en la tarjeta.
-- 💬 **Pedido por WhatsApp**: el mensaje llega armado, con nombre, día deseado y aclaraciones.
+- 💬 **Pedido por WhatsApp**: el mensaje llega armado, con nombre, día deseado, retiro o envío y aclaraciones.
+- 📅 **Anticipación mínima**: el calendario no deja elegir fechas muy cercanas ni días en que no se toman pedidos.
 - 💾 **El pedido se guarda** en el navegador, así no se pierde si cerrás la página.
 - 🌙 **Tema claro y oscuro**, que arranca según la configuración del dispositivo.
 - 🖼️ **Carrusel de fotos** y corazoncitos al agregar productos.
@@ -76,6 +77,22 @@ Todo el catálogo está en [`js/products.js`](js/products.js). Cada producto se 
 - El número que recibe los pedidos se cambia en `WHATSAPP_NUMBER`, con código de país y sin `+` ni espacios.
  
  
+## 📅 Reglas de pedido
+
+En [`js/products.js`](js/products.js), el bloque `ORDER_RULES` controla qué fechas se pueden elegir:
+
+```js
+const ORDER_RULES = {
+    minDaysAhead: 2,                          // anticipación por defecto, en días
+    closedDates: ['2026-12-24', '2026-12-25'], // días sin pedidos (AAAA-MM-DD)
+    closedWeekdays: [0]                        // 0 = domingo ... 6 = sábado
+};
+```
+
+Si un producto se puede pedir para el mismo día (por ejemplo, medialunas), agregale `leadDays: 0`
+en su bloque. Cada producto puede tener su propia anticipación; si el pedido mezcla productos,
+se usa la mayor.
+
 ## 🌐 Publicarlo con GitHub Pages
  
 1. En el repositorio, andá a **Settings → Pages**.

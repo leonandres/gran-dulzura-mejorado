@@ -199,6 +199,57 @@ function renderCart() {
         </li>`).join('')}</ul>`;
 }
 
+/* ---------- Reglas de fecha y entrega ---------- */
+
+const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const formatDate = iso => iso.split('-').reverse().join('/');
+const daysLabel = n => (n === 1 ? '1 día' : `${n} días`);
+
+// Anticipación del pedido: la mayor entre sus productos (cada uno puede tener su leadDays)
+function leadDays() {
+    const lines = Cart.lines();
+    if (lines.length === 0) return ORDER_RULES.minDaysAhead;
+    return Math.max(...lines.map(l => (Number.isFinite(l.product.leadDays) ? l.product.leadDays : ORDER_RULES.minDaysAhead)));
+}
+
+function earliestDate() {
+    const d = new Date();
+    d.setDate(d.getDate() + leadDays());
+    return toISO(d);
+}
+
+// Devuelve el motivo por el que una fecha no se puede, o '' si está bien
+function dateProblem(iso) {
+    if (!iso) return '';
+    if (iso < earliestDate()) {
+        return `Este pedido necesita ${daysLabel(leadDays())} de anticipación. Elegí desde el ${formatDate(earliestDate())}.`;
+    }
+    if (ORDER_RULES.closedDates.includes(iso)) return 'Ese día no tomamos pedidos. Elegí otra fecha.';
+    const [y, m, d] = iso.split('-').map(Number);
+    if (ORDER_RULES.closedWeekdays.includes(new Date(y, m - 1, d).getDay())) {
+        return 'Ese día de la semana no tomamos pedidos. Elegí otra fecha.';
+    }
+    return '';
+}
+
+function updateDateHint() {
+    const hint = $('#dateHint');
+    const problem = dateProblem($('#customerDate').value);
+    const n = leadDays();
+    hint.textContent = problem || (n > 0 ? `Este pedido necesita ${daysLabel(n)} de anticipación.` : '');
+    hint.classList.toggle('is-error', Boolean(problem));
+}
+
+// Se recalcula cada vez que cambia el pedido, porque la anticipación depende de los productos
+function refreshDate() {
+    $('#customerDate').min = earliestDate();
+    updateDateHint();
+}
+
+function updateDelivery() {
+    $('#addressField').hidden = $('input[name="delivery"]:checked').value !== 'delivery';
+}
+
 function initCart() {
     cartBtn.addEventListener('click', openCart);
     $$('[data-open-cart]').forEach(el => el.addEventListener('click', openCart));
@@ -227,12 +278,14 @@ function initCart() {
         Cart.clear();
     });
 
-    // Fecha mínima: hoy (en hora local)
-    const dateInput = $('#customerDate');
-    const today = new Date();
-    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    dateInput.min = today.toISOString().slice(0, 10);
+    // Fecha mínima según la anticipación, y entrega (retiro o envío)
+    $('#customerDate').addEventListener('change', updateDateHint);
+    Cart.onChange(refreshDate);
+    refreshDate();
+    $$('input[name="delivery"]').forEach(r => r.addEventListener('change', updateDelivery));
 
+    // El aviso de error desaparece apenas la persona corrige algo
+    $('#checkoutForm').addEventListener('input', () => { $('#formError').hidden = true; });
     $('#checkoutForm').addEventListener('submit', sendOrder);
     Cart.onChange(renderCart);
     renderCart();
@@ -240,7 +293,7 @@ function initCart() {
 
 /* ---------- Enviar pedido por WhatsApp ---------- */
 
-function buildOrderMessage({ name, date, notes }) {
+function buildOrderMessage({ name, date, delivery, address, notes }) {
     const rows = Cart.lines().map(line => {
         const detail = line.option ? ` (${line.option})` : '';
         return `• ${line.qty} × ${line.product.name}${detail} — ${formatPrice(line.subtotal)}`;
@@ -258,6 +311,7 @@ function buildOrderMessage({ name, date, notes }) {
         const [y, m, d] = date.split('-');
         parts.push(`Para el día: ${d}/${m}/${y}`);
     }
+    parts.push(delivery === 'delivery' ? `Entrega: envío a domicilio (${address})` : 'Entrega: retiro');
     if (notes) parts.push(`Aclaraciones: ${notes}`);
 
     parts.push('', '¡Gracias!');
@@ -277,11 +331,31 @@ function sendOrder(e) {
         $('#customerName').focus();
         return;
     }
+
+    const date = $('#customerDate').value;
+    const problem = dateProblem(date);
+    if (problem) {
+        error.textContent = problem;
+        error.hidden = false;
+        $('#customerDate').focus();
+        return;
+    }
+
+    const delivery = $('input[name="delivery"]:checked').value;
+    const address = $('#customerAddress').value.trim();
+    if (delivery === 'delivery' && !address) {
+        error.textContent = 'Escribí la dirección para poder coordinar el envío.';
+        error.hidden = false;
+        $('#customerAddress').focus();
+        return;
+    }
     error.hidden = true;
 
     const message = buildOrderMessage({
         name,
-        date: $('#customerDate').value,
+        date,
+        delivery,
+        address,
         notes: $('#customerNotes').value.trim()
     });
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

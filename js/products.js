@@ -68,6 +68,17 @@ const PRODUCTS = [
     }
 ];
 
+/* Reglas de pedido (se aplican a la fecha y a la entrega en el carrito).
+   - minDaysAhead es la anticipación por defecto de todos los productos.
+   - Un producto puede tener la suya con leadDays: por ejemplo, leadDays: 0 para algo que se
+     puede pedir para el mismo día (medialunas). Si el pedido mezcla productos, vale la mayor.
+   TODO: la anticipación es de ejemplo; ajustala a lo que realmente necesitás. */
+const ORDER_RULES = {
+    minDaysAhead: 2,      // días de anticipación por defecto (0 = se puede pedir para hoy)
+    closedDates: [],      // días sin pedidos, formato 'AAAA-MM-DD'. Ej: ['2026-12-24', '2026-12-25']
+    closedWeekdays: []    // días de la semana sin pedidos: 0 = domingo, 1 = lunes ... 6 = sábado
+};
+
 // Fotos del carrusel de "Sobre nosotros"
 const GALLERY = [
     { src: 'img/cupcake.jpeg', alt: 'Cupcakes de Gabylu' },
